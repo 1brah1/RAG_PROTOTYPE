@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 
 from edge_rag.config import Settings
+from edge_rag.evaluate import evaluate_faithfulness
 from edge_rag.indexing import ChromaIndexer
 from edge_rag.inference.base import InferenceClient
 from edge_rag.telemetry import capture_generation_telemetry
@@ -91,7 +92,9 @@ class RAGOrchestrator:
             "Answer using only the context."
         )
 
-        with capture_generation_telemetry(self.settings.telemetry_enabled) as telemetry:
+        # nvidia-smi reads this machine's GPU, which says nothing about a hosted model.
+        capture_gpu = self.settings.telemetry_enabled and self.inference_client.uses_local_gpu
+        with capture_generation_telemetry(capture_gpu) as telemetry:
             generation = self.inference_client.generate(
                 prompt=user_prompt,
                 system_prompt=SYSTEM_PROMPT,
@@ -107,13 +110,11 @@ class RAGOrchestrator:
             else 0.0
         )
 
-        from edge_rag.evaluate import evaluate_faithfulness
-        context_str = _build_context(chunks)
         score, supported, total = evaluate_faithfulness(
-            self.inference_client, 
-            query, 
-            answer_body, 
-            context_str
+            self.inference_client,
+            query,
+            answer_body,
+            _build_context(chunks),
         )
 
         return RAGResult(

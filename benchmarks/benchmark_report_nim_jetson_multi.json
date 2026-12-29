@@ -27,11 +27,11 @@
           "variability": "moderate variability"
         },
         "peak_vram_mb": {
-          "mean": 7315.0,
-          "median": 7315.0,
-          "min": 7315.0,
-          "max": 7315.0,
-          "variability": "stable"
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "variability": "not applicable (remote inference)"
         }
       },
       "runs": [
@@ -481,11 +481,11 @@
           "variability": "high variability"
         },
         "peak_vram_mb": {
-          "mean": 7315.0,
-          "median": 7315.0,
-          "min": 7315.0,
-          "max": 7315.0,
-          "variability": "stable"
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "variability": "not applicable (remote inference)"
         }
       },
       "runs": [
@@ -935,11 +935,11 @@
           "variability": "high variability"
         },
         "peak_vram_mb": {
-          "mean": 7315.0,
-          "median": 7315.0,
-          "min": 7315.0,
-          "max": 7315.0,
-          "variability": "stable"
+          "mean": null,
+          "median": null,
+          "min": null,
+          "max": null,
+          "variability": "not applicable (remote inference)"
         }
       },
       "runs": [

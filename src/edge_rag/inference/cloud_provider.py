@@ -27,6 +27,10 @@ class CloudProvider(InferenceClient):
     def model_name(self) -> str:
         return self._settings.nim_model
 
+    @property
+    def uses_local_gpu(self) -> bool:
+        return False
+
     def generate(
         self,
         prompt: str,

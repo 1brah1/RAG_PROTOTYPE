@@ -16,7 +16,7 @@ class GenerationTelemetry:
 
 
 def _utc_now() -> str:
-    return dt.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def read_nvidia_smi_snapshot() -> GPUSnapshot:

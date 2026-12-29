@@ -59,7 +59,7 @@ class ChromaIndexer:
         distances = result.get("distances", [[]])[0]
 
         chunks: list[RetrievedChunk] = []
-        for doc, meta, distance in zip(documents, metadatas, distances):
+        for doc, meta, distance in zip(documents, metadatas, distances, strict=True):
             chunks.append(
                 RetrievedChunk(
                     chunk_id=str(meta.get("chunk_id", "")),

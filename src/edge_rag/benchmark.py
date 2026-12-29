@@ -52,12 +52,16 @@ def _metric_summary(values: list[float]) -> dict[str, Any]:
 
 
 def _peak_vram(result: RAGResult) -> float | None:
-    candidates: list[float] = []
-    if result.telemetry_pre and result.telemetry_pre.memory_used_mb is not None:
-        candidates.append(result.telemetry_pre.memory_used_mb)
-    if result.telemetry_post and result.telemetry_post.memory_used_mb is not None:
-        candidates.append(result.telemetry_post.memory_used_mb)
-    return max(candidates) if candidates else None
+    # Only the post-generation sample counts. The pre-generation one can still show
+    # a different model that Ollama has not unloaded yet.
+    if result.telemetry_post is None:
+        return None
+    return result.telemetry_post.memory_used_mb
+
+
+def _missing_vram_summary(uses_local_gpu: bool) -> dict[str, Any]:
+    note = "GPU metrics unavailable" if uses_local_gpu else "not applicable (remote inference)"
+    return {"mean": None, "median": None, "min": None, "max": None, "variability": note}
 
 
 def run_benchmark(
@@ -95,13 +99,7 @@ def run_benchmark(
                 "tokens_per_second": _metric_summary(tps_values),
                 "peak_vram_mb": _metric_summary(peak_vram_values)
                 if peak_vram_values
-                else {
-                    "mean": None,
-                    "median": None,
-                    "min": None,
-                    "max": None,
-                    "variability": "GPU metrics unavailable",
-                },
+                else _missing_vram_summary(rag.inference_client.uses_local_gpu),
             },
             "runs": [asdict(result) for result in run_results],
         }

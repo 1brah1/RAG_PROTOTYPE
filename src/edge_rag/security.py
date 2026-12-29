@@ -3,7 +3,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-
 NVAPI_KEY_PATTERN = re.compile(r"nvapi-[A-Za-z0-9_-]{20,}")
 
 

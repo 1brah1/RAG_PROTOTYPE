@@ -17,7 +17,7 @@ class Settings:
     chroma_path: str = "data/chroma"
     collection_name: str = "edge_rag_documents"
 
-    local_ollama_url: str = "http://localhost:11434"
+    local_ollama_url: str = "http://127.0.0.1:11434"
     local_model_q4: str = "llama3.1:8b-instruct-q4_K_M"
     local_model_q8: str = "llama3.1:8b-instruct-q8_0"
 
@@ -48,7 +48,7 @@ class Settings:
             embedding_model=os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
             chroma_path=os.getenv("CHROMA_PATH", "data/chroma"),
             collection_name=os.getenv("CHROMA_COLLECTION", "edge_rag_documents"),
-            local_ollama_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+            local_ollama_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
             local_model_q4=os.getenv("LOCAL_MODEL_Q4", "llama3.1:8b-instruct-q4_K_M"),
             local_model_q8=os.getenv("LOCAL_MODEL_Q8", "llama3.1:8b-instruct-q8_0"),
             nim_base_url=os.getenv("NIM_BASE_URL", "https://integrate.api.nvidia.com/v1"),

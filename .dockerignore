@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+venv
+.env
+.env.*
+**/__pycache__
+**/*.egg-info
+data
+benchmarks
+tests
+image_1.png

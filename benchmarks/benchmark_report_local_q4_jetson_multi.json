@@ -27,11 +27,11 @@
           "variability": "high variability"
         },
         "peak_vram_mb": {
-          "mean": 5506.0,
+          "mean": 5305.0,
           "median": 5305.0,
           "min": 5305.0,
-          "max": 7315.0,
-          "variability": "moderate variability"
+          "max": 5305.0,
+          "variability": "stable"
         }
       },
       "runs": [
